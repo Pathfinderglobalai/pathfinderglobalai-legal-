@@ -44,7 +44,7 @@ careerSearch.addEventListener("submit", async (event) => {
     }
     resultsList.hidden = results.length === 0;
     sourceCredit.hidden = resultsList.hidden;
-    statusText.textContent = results.length ? "Matching careers" : "No matches. Try a broader job title.";
+    statusText.textContent = results.length ? "Matching careers" : "No directory match. You can still test the title you entered below.";
   } catch {
     statusText.textContent = "Career search is temporarily unavailable. Please try again.";
   } finally {
