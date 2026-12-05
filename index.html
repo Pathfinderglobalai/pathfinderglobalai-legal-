@@ -869,6 +869,16 @@ body:has(>header.pf-unified-header) .hero{padding-top:90px;}
 @media(max-width:1450px){.pf-unified-header .pf-header-links{justify-content:space-evenly;column-gap:clamp(12px,1.5vw,24px);}}
 @media(max-width:600px){.pf-unified-header .pf-header-links{justify-content:space-evenly;column-gap:14px;}}
 </style>
+<style>
+  #career-search input { width:100%; min-width:0; border:0; padding:0; background:transparent; color:inherit; font:inherit; }
+  #career-search input::placeholder { color:inherit; opacity:.8; }
+  .career-search-submit { background:transparent; border:0; padding:0; display:inline-flex; cursor:pointer; flex:none; }
+  #career-search-status, #career-search-results, #career-search-credit { margin:8px 12px; font-size:.85rem; }
+  #career-search-results { padding-left:1.2rem; }
+  #career-search-results li { margin-bottom:8px; }
+  #career-search-credit { font-size:.7rem; }
+</style>
+<script src="career-search.js" defer></script>
 </head>
 <body>
 
@@ -907,11 +917,13 @@ body:has(>header.pf-unified-header) .hero{padding-top:90px;}
       <div class="hero-note">Free to preview. No experience or resume required — just curiosity.</div>
 
       <div class="demo-card">
-        <div class="demo-search">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#C9A227" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="#C9A227" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span class="demo-typed">Try <b>"Architect"</b></span>
-          <span class="demo-caret"></span>
-        </div>
+        <form class="demo-search" id="career-search" role="search">
+          <button class="career-search-submit" type="submit" aria-label="Search careers"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#C9A227" stroke-width="1.4"/><path d="M11 11L14.5 14.5" stroke="#C9A227" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+          <input class="demo-typed" id="career-query" name="query" type="search" aria-label="Job title" placeholder='Try "Architect"' required maxlength="100">
+        </form>
+        <p id="career-search-status" role="status" hidden></p>
+        <ul id="career-search-results" hidden></ul>
+        <p id="career-search-credit" hidden>Occupation information adapted from the <a href="https://www.onetcenter.org/license_db.html">O*NET 31.0 Database</a> by the U.S. Department of Labor, Employment and Training Administration, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
         <div class="demo-preview">
           <div class="preview-box preview-free">
             <div class="preview-label">Free preview</div>
