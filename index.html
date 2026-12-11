@@ -1261,6 +1261,7 @@ body:has(>header.pf-unified-header) .hero{padding-top:90px;}
   // nav background on scroll
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
+    if (!nav) return;
     if (window.scrollY > 40) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
   });
@@ -1279,5 +1280,6 @@ body:has(>header.pf-unified-header) .hero{padding-top:90px;}
 </script>
 
 
+<script src="pf-global-ui.js?v=1" defer></script>
 </body>
 </html>
