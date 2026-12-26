@@ -7,6 +7,13 @@ const searchButton = careerSearch.querySelector("button");
 const searchEndpoint = "https://wjoxqoupymeptjuxhirq.supabase.co/functions/v1/career-search";
 const searchKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqb3hxb3VweW1lcHRqdXhoaXJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODQ5MDMsImV4cCI6MjExMjA2MDkwM30.umHqFzGp4s-hllkED--bWbSbmx6Y9lbASe_QJNsIKGk";
 
+document.querySelectorAll("[data-career-title]").forEach((button) => {
+  button.addEventListener("click", () => {
+    queryInput.value = button.dataset.careerTitle;
+    careerSearch.requestSubmit();
+  });
+});
+
 careerSearch.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = queryInput.value.trim();
