@@ -13,15 +13,6 @@
   const result = byId("reveal-result");
   const picture = byId("reveal-image");
   const audio = byId("reveal-audio");
-  const stage = byId("reveal-stage");
-  const backdrop = byId("reveal-backdrop");
-  const scenes = new Map([
-    ["chef", "chef"],
-    ["executive chef", "chef"],
-    ["marine biologist", "marine-biologist"],
-    ["grave digger", "grave-digger"],
-    ["gravedigger", "grave-digger"],
-  ]);
   let title = "";
   let photoUrl;
   let audioUrl;
@@ -181,16 +172,9 @@
     if (!title || !photoUrl || !audioUrl) return;
     picture.src = photoUrl;
     audio.src = audioUrl;
-    const scene = scenes.get(title.toLowerCase().replace(/[-\s]+/g, " ").trim());
-    stage.classList.toggle("has-scene", Boolean(scene));
-    backdrop.hidden = !scene;
-    if (scene) backdrop.src = "images/career-" + scene + ".webp";
-    else backdrop.removeAttribute("src");
-    byId("reveal-caption").textContent = title + (scene
-      ? " · prepared setting with your original photo and recording"
-      : " · photo and voice preview. No prepared setting for this title yet.");
+    byId("reveal-caption").textContent = title + " · input check only. Your photo and voice recording are ready; generated career video and voice integration are not connected yet.";
     result.hidden = false;
-    status.textContent = "Your test reveal is ready. Press Play to hear your recording.";
+    status.textContent = "Input check complete. This is not the generated career reveal.";
   });
 
   window.addEventListener("pagehide", () => {
